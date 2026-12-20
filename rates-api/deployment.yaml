@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rates-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: rates-api
+  template:
+    metadata:
+      labels:
+        app: rates-api
+    spec:
+      containers:
+        - name: rates-api
+          image: mztawhale/rates-api:1.0
+          ports:
+            - containerPort: 8000
+          readinessProbe:
+            httpGet:
+              path: /docs
+              port: 8000

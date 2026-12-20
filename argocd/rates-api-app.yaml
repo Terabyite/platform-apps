@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: rates-api
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Terabyite/platform-apps.git
+    path: rates-api
+    targetRevision: main
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: rates-api
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true
